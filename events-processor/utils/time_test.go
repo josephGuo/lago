@@ -52,6 +52,30 @@ func TestToTime(t *testing.T) {
 				timestamp:   "2025-03-03T13:03:29.344Z",
 				parsedValue: valueFloat,
 			},
+			{
+				timestamp:   float64(1700000000.123),
+				parsedValue: time.UnixMilli(1700000000123).UTC(),
+			},
+			{
+				timestamp:   "1700000000.123",
+				parsedValue: time.UnixMilli(1700000000123).UTC(),
+			},
+			{
+				timestamp:   float64(1073741824.001),
+				parsedValue: time.UnixMilli(1073741824001).UTC(),
+			},
+			{
+				timestamp:   "1073741824.001",
+				parsedValue: time.UnixMilli(1073741824001).UTC(),
+			},
+			{
+				timestamp:   float64(16.002),
+				parsedValue: time.UnixMilli(16002).UTC(),
+			},
+			{
+				timestamp:   float64(1700000000.1239),
+				parsedValue: time.UnixMilli(1700000000123).UTC(),
+			},
 		}
 
 		for _, test := range expectations {
@@ -133,6 +157,26 @@ func TestToFloat64Timestamp(t *testing.T) {
 			{
 				timestamp:   "2025-03-03T13:03:29.344Z",
 				parsedValue: 1741007009.344,
+			},
+			{
+				timestamp:   float64(1700000000.123),
+				parsedValue: 1700000000.123,
+			},
+			{
+				timestamp:   "1700000000.123",
+				parsedValue: 1700000000.123,
+			},
+			{
+				timestamp:   float64(1073741824.001),
+				parsedValue: 1073741824.001,
+			},
+			{
+				timestamp:   "1073741824.001",
+				parsedValue: 1073741824.001,
+			},
+			{
+				timestamp:   float64(1700000000.1239),
+				parsedValue: 1700000000.123,
 			},
 		}
 
